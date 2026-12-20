@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Temple Run – Endless Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"><canvas id="c"></canvas></div>
+
+<div id="hud">
+  <div class="hud-top">
+    <div class="stat" id="distStat"><div class="label">Distance</div><div class="value" id="distVal">0m</div></div>
+    <div class="stat" id="coinStat"><div class="label">Coins</div><div class="value" id="coinVal">0</div></div>
+    <div class="stat" id="scoreStat"><div class="label">Score</div><div class="value" id="scoreVal">0</div></div>
+  </div>
+  <div id="hearts">❤️❤️❤️</div>
+  <div id="powerBadge">⚡ POWER</div>
+  <div id="combo"></div>
+</div>
+
+<!-- MENU -->
+<div class="overlay" id="menu">
+  <div class="topbar-btns">
+    <button class="icon-btn" id="btnShop">🛒</button>
+    <button class="icon-btn" id="soundBtn">🔊</button>
+  </div>
+  <div class="title">TEMPLE<br>RUN</div>
+  <div class="subtitle">Endless Escape</div>
+  <div class="panel">
+    <div class="how">
+      <b>← → / A D</b> or <b>Swipe</b> to switch lanes<br>
+      <b>↑ / W / Swipe up</b> to jump &nbsp;·&nbsp; <b>↓ / S / Swipe down</b> to slide<br>
+      Dodge traps, collect coins, run forever!
+    </div>
+    <div id="charPick"></div>
+  </div>
+  <button class="big-btn" id="btnRun">▶ Run!</button>
+  <div class="hint">Best: <span id="bestMenu">0</span> &nbsp;·&nbsp; Total coins: <span id="coinsMenu">0</span></div>
+</div>
+
+<!-- GAME OVER -->
+<div class="overlay hidden" id="over">
+  <div class="title" style="font-size:clamp(36px,9vw,66px)">GAME OVER</div>
+  <div class="panel">
+    <div class="result-row">
+      <div>Score<span id="rScore">0</span></div>
+      <div>Distance<span id="rDist">0m</span></div>
+      <div>Coins<span id="rCoins">0</span></div>
+    </div>
+    <div class="newbest" id="newBest">★ NEW BEST! ★</div>
+  </div>
+  <button class="big-btn" id="btnAgain">↻ Run Again</button>
+  <button class="icon-btn" style="margin-top:16px;width:auto;padding:0 20px;border-radius:30px" id="btnMenuClose">🏠 Menu</button>
+</div>
+
+<!-- SHOP -->
+<div class="overlay hidden" id="shop">
+  <div class="subtitle" style="margin:0 0 10px">SHOP</div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="font-size:18px">Your coins: <span id="shopCoins" style="color:#ffd85e">0</span></b>
+      <button class="icon-btn" id="btnShopClose" style="width:34px;height:34px;font-size:14px">✕</button>
+    </div>
+    <div id="shopList"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+  <div class="hint" id="boot">⏳ Loading game…</div>
+
+<script src="game.js"></script>
+</body>
+</html>
